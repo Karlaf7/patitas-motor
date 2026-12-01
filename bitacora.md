@@ -252,3 +252,30 @@ Diferencia
 Solo cambia desencolar. En la Cola basta con hacer frente = frente.siguiente, sin mover nada. En el arreglo, shift tiene que correr todos los elementos una posición hacia adelante, así que mientras más turnos haya, más lento es.
 
 ----------------------------------------------------------------------------------------------------------------------------
+
+Cálculo a mano
+
+Cada atención dura 15 minutos. Regla: cuando el consultorio queda libre, se atiende a quien ya llegó, primero las urgencias y luego las generales.
+
+Hora	Qué pasa	                                           Esperando	    Se atiende
+08:00	Llega Lola.El consultorio está libre.	               Lola	            Lola 08:00-08:15
+08:15	Llega Toby. Lola termina y el consultorio queda libre. Toby (general)	Toby 08:15-08:30
+08:30	Llega Mía. Toby termina.	                           Mía (urgencia)	Mía 08:30-08:45
+08:45	Llega Rocky. Mía termina.	                           Rocky (general)	Rocky 08:45-09:00
+09:00	Llega Nala. Rocky termina.	                           Nala (urgencia)	Nala 09:00-09:15
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Comparación
+
+Mascota	 Hora de atención (manual)	Hora de atención (programa)	 Espera (manual)	Espera (programa)
+Lola	 08:00	                    08:00	                     0 min	            0 min
+Toby	 08:15	                    08:15	                     0 min	            0 min
+Mía	     08:30	                    08:30	                     0 min	            0 min
+Rocky	 08:45	                    08:45	                     0 min	            0 min
+Nala	 09:00	                    09:00	                     0 min	            0 min
+
+Conclusión: el resultado de la simulación coincide con el cálculo manual en el orden de atención, la hora de atención de cada mascota y los tiempos de espera. No se encontraron discrepancias.
+
+----------------------------------------------------------------------------------------------------------------------------
+
