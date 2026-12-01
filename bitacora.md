@@ -192,3 +192,63 @@ Nota sobre "eliminar la primera"
 Quitar el primer nodo es O(1). Pero tu método eliminar(condicion) es O(n) porque primero tiene que buscar el nodo que cumple la condición. Solo sería O(1) si se escribiera un método que siempre quite la cabeza, sin condición.
 
 ----------------------------------------------------------------------------------------------------------------------------
+
+Después de encolar a Lola, Toby y Mía
+
+frente                                   final
+  │                                        │
+  ▼                                        ▼
+┌────────────┐    ┌────────────┐    ┌────────────┐
+│ Lola       │    │ Toby       │    │ Mía        │
+│ siguiente ─────► siguiente ─────► │ siguiente: │
+│            │    │            │    │    null    │
+└────────────┘    └────────────┘    └────────────┘
+
+tamanio = 3
+
+
+Después de desencolar una vez (sale Lola)
+
+Cambia:  frente = frente.siguiente   (frente pasa a Toby)
+         tamanio--
+
+frente                    final
+  │                         │
+  ▼                         ▼
+┌────────────┐    ┌────────────┐
+│ Toby       │    │ Mía        │
+│ siguiente ─────► │ siguiente: │
+│            │    │    null    │
+└────────────┘    └────────────┘
+
+tamanio: 2
+
+Lola queda suelta: ya nadie la apunta.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Comparación de Cola con un arreglo (push y shift)
+Qué se hizo: se encolaron y desencolaron 100.000 turnos con dos implementaciones: la clase Cola (lista enlazada con frente y final) y un arreglo usando push para encolar y shift para desencolar. Se midió el tiempo de cada operación con console.time.
+
+Resultados
+Operación	Cola (lista enlazada)	Arreglo	Complejidad
+Encolar 100.000 turnos	103 ms	52 ms (push)	O(1) en ambos
+Desencolar 100.000 turnos	4,5 ms	20,2 s (shift)	O(1) en la Cola, O(n) en el arreglo
+
+Análisis
+Encolar: los dos son rápidos y de complejidad O(1). push salió un poco más rápido porque la Cola debe crear un Nodo por cada turno.
+Desencolar: la Cola solo hace frente = frente.siguiente, sin mover otros elementos. En cambio, shift corre todos los elementos restantes una posición hacia adelante, y eso se repite en cada desencolada. Por eso tardó unos 20 segundos, cerca de 4.500 veces más que la Cola.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Complejidad
+
+Operación	                    Cola	Arreglo
+encolar	                        O(1)	O(1)
+desencolar	                    O(1)	O(n)
+verFrente, estaVacia, tamanio	O(1)	O(1)
+Diferencia
+
+Solo cambia desencolar. En la Cola basta con hacer frente = frente.siguiente, sin mover nada. En el arreglo, shift tiene que correr todos los elementos una posición hacia adelante, así que mientras más turnos haya, más lento es.
+
+----------------------------------------------------------------------------------------------------------------------------
