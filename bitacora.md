@@ -170,3 +170,25 @@ Comparación: eliminar la cabeza es O(1), porque solo se hace cabeza = cabeza.si
 
 ----------------------------------------------------------------------------------------------------------------------------
 
+Comparación entre ListaEnlazada y arreglo
+
+Operación	                    ListaEnlazada	Arreglo   Por qué
+Agregar al final	            O(1)	        O(1)*	  La lista usa cola; el arreglo usa push.
+Agregar al inicio	            O(1)	        O(n)	  La lista solo cambia cabeza; el arreglo debe correr todos los elementos una posición.
+Acceder a la atención número k	O(n)	        O(1)	  El arreglo va directo al índice; la lista debe avanzar k nodos desde cabeza.
+Buscar	                        O(n)	        O(n)	  En ambos hay que revisar elemento por elemento en el peor caso.
+Eliminar la primera	            O(1)	        O(n)	  La lista hace cabeza = cabeza.siguiente; el arreglo con shift debe correr todos los elementos una posición.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+*O(1) amortizado: casi siempre es constante, pero de vez en cuando el arreglo debe crecer y copiarse.
+
+Explicación breve
+La lista gana cuando se agrega o se quita en los extremos (sobre todo al inicio), porque solo cambia referencias y no mueve datos.
+El arreglo gana al acceder por posición, porque calcula directamente dónde está el elemento. En la lista no hay forma de saltar al nodo k sin recorrer los anteriores.
+Buscar es igual en ambos: O(n).
+
+Nota sobre "eliminar la primera"
+Quitar el primer nodo es O(1). Pero tu método eliminar(condicion) es O(n) porque primero tiene que buscar el nodo que cumple la condición. Solo sería O(1) si se escribiera un método que siempre quite la cabeza, sin condición.
+
+----------------------------------------------------------------------------------------------------------------------------
