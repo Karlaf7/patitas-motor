@@ -104,3 +104,69 @@ estaVacia()	            O(1)	           Solo compara tamanio con 0.
 obtenerTamanio()	    O(1)	           Solo devuelve tamanio.
 
 ----------------------------------------------------------------------------------------------------------------------------
+
+Eliminar la cabeza
+ANTES:    cabeza ──► [A | ●]──► [B | ●]──► [C | null] ◄── cola
+                      act
+
+Cambia:   cabeza = act.siguiente   (cabeza pasa a B)
+
+DESPUÉS:  cabeza ──► [B | ●]──► [C | null] ◄── cola
+          (A queda suelto, ya nadie lo apunta)
+
+Cambia solo cabeza. Si la lista tenía un solo nodo, cabeza y cola quedan en null.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Eliminar un nodo intermedio
+ANTES:    cabeza ──► [A | ●]──► [B | ●]──► [C | null] ◄── cola
+                       ant        act
+
+Cambia:   ant.siguiente = act.siguiente   (A salta a C)
+
+DESPUÉS:  cabeza ──► [A | ●]──────────────► [C | null] ◄── cola
+                      (B queda suelto)
+
+Cambia solo A.siguiente. cabeza y cola no se mueven.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Eliminar la cola
+ANTES:    cabeza ──► [A | ●]──► [B | ●]──► [C | null] ◄── cola
+                                  ant        act
+
+Cambia:   ant.siguiente = act.siguiente   (B.siguiente = null)
+          cola = ant                      (cola pasa a B)
+
+DESPUÉS:  cabeza ──► [A | ●]──► [B | null] ◄── cola
+                                (C queda suelto)
+
+Cambian B.siguiente y cola. En los tres casos, además, tamanio baja en 1.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Complejidad de cada operación:
+
+Método	                         Complejidad	Por qué
+agregarAlInicio(dato)	            O(1)	    Solo cambia nuevo.siguiente y cabeza; no recorre.
+agregarAlFinal(dato)	            O(1)	    cola ya apunta al último nodo, así que no hay que buscarlo.
+recorrer(callback)	                O(n)	    Visita cada uno de los n nodos una vez (si el callback es O(1)).
+aArreglo()	                        O(n)	    Usa recorrer y agrega cada dato al arreglo.
+buscar(condicion)	                O(n)	    En el peor caso el dato está al final o no existe.
+insertarDespuesDe(condicion, dato)	O(n)	    Hay que buscar el nodo; la inserción en sí es O(1).
+eliminar(condicion)	                O(n)	    Hay que buscar el nodo y guardar el anterior; quitarlo es O(1).
+estaVacia()	                        O(1)	    Solo compara tamanio con 0.
+obtenerTamanio()	                O(1)	    Solo devuelve tamanio.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Por qué eliminar la cola requiere recorrer la lista
+
+Para quitar el último nodo, el penúltimo tiene que quedar apuntando a null, y cola tiene que pasar a ser ese penúltimo.
+El problema es que cada nodo solo sabe cuál es el que sigue, no el que viene antes. Entonces, desde el último nodo no se puede "retroceder" para encontrar al penúltimo. Hay que empezar desde cabeza y avanzar nodo por nodo hasta llegar a él. Eso es recorrer casi toda la lista, o sea O(n).
+Tener cola ayuda a llegar rápido al final (por eso agregar al final es O(1)), pero no ayuda a ir hacia atrás.
+
+Comparación: eliminar la cabeza es O(1), porque solo se hace cabeza = cabeza.siguiente y no hace falta ningún nodo anterior.
+
+----------------------------------------------------------------------------------------------------------------------------
+
