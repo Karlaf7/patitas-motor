@@ -279,3 +279,16 @@ Conclusión: el resultado de la simulación coincide con el cálculo manual en e
 
 ----------------------------------------------------------------------------------------------------------------------------
 
+Estado de las pilas después de cada paso
+
+En cada pila el tope está a la izquierda.
+
+Paso	        Historial	 Pila de deshacer	                Pila de rehacer
+1.agregar A	    A	         agregar A	                        (vacía)
+2.agregar B	    A, B	     agregar B, agregar A	            (vacía)
+3.eliminar A	B	         eliminar A, agregar B, agregar A	(vacía)
+4.deshacer	    A, B	     agregar B, agregar A	            eliminar A
+5.deshacer	    A	         agregar A	                        agregar B, eliminar A
+6.rehacer	    A, B	     agregar B, agregar A	            eliminar A
+7.agregar C	    A, B, C	     agregar C, agregar B, agregar A	(vacía)
+8.rehacer	    A, B, C	     agregar C, agregar B, agregar A	(vacía)
