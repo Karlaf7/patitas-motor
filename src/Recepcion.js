@@ -14,7 +14,16 @@ class Recepcion {
     }
   }
 
+  salaVacia() {
+    return this.urgencias.estaVacia() && this.generales.estaVacia();
+  }
+
   llamarSiguiente() {
+    if (this.salaVacia()) {
+      console.log('No hay mascotas esperando en la sala.');
+      return null;
+    }
+
     if (!this.urgencias.estaVacia()) {
       return this.urgencias.desencolar();
     }

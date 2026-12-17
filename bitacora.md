@@ -292,3 +292,65 @@ Paso	        Historial	 Pila de deshacer	                Pila de rehacer
 6.rehacer	    A, B	     agregar B, agregar A	            eliminar A
 7.agregar C	    A, B, C	     agregar C, agregar B, agregar A	(vacía)
 8.rehacer	    A, B, C	     agregar C, agregar B, agregar A	(vacía)
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Estructuras del motor de Patitas
+
+Estructura	   Principio	             Uso en Patitas	                             Complejidad de las            (Bloque base,                                    Guarda un dato y la referencia siguiente.   operaciones principales
+Nodo	        no tiene principio)      Es la pieza con la que se construyen las    Crear un nodo: O(1)      
+             	                         demás estructuras.
+                                                                               
+    	
+ListaEnlazada	Secuencial	Historial clínico de cada mascota: las atenciones en orden cronológico.	agregarAlInicio, agregarAlFinal: O(1). recorrer, aArreglo, buscar: O(n). insertarDespuesDe, eliminar: O(n). estaVacia, obtenerTamanio: O(1).
+RegistroClinico	Secuencial (un Map de listas)	Guarda un historial por mascota, con el nombre como clave.	obtenerHistorial, registrarAtencion: O(1) en promedio, porque Map busca por clave y la atención se agrega al final de la lista.
+Cola	FIFO (primero en entrar, primero en salir)	Turnos de la sala de espera: se atiende en el orden en que llegaron.	encolar, desencolar, verFrente, estaVacia, tamanio: O(1).
+Recepcion (dos Cola)	FIFO dentro de cada cola, con prioridad a urgencias	Separa urgencias y consultas generales; llama primero a las urgencias.	registrarLlegada, llamarSiguiente, salaVacia: O(1).
+Pila	LIFO (último en entrar, primero en salir)	Pilas de deshacer y rehacer del editor.	apilar, desapilar, verTope, estaVacia, tamanio: O(1).
+Editor (dos Pila)	LIFO	Agregar y eliminar atenciones con la opción de deshacer y rehacer.	agregar: O(1). eliminar, deshacer: O(n), porque buscan en la lista. rehacer: O(1) al agregar y O(n) al eliminar.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Decisión: la construí con nodos.
+
+Costo constante real. apilar y desapilar solo cambian la referencia tope, así que son O(1) siempre. Con un arreglo, push y pop son O(1) amortizado, porque de vez en cuando el arreglo crece y se copia.
+Coherencia. Usa el mismo Nodo que ListaEnlazada y Cola, igual que el resto del motor.
+Costo de la decisión. Cada elemento ocupa un objeto Nodo extra y no hay acceso por índice. A una pila eso no le afecta, porque solo mira el tope.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+1.agregar A
+  historial:  A
+  deshacer:   agregar A
+  rehacer:    (vacía)
+2.agregar B
+  historial:  A, B
+  deshacer:   agregar B, agregar A
+  rehacer:    (vacía)
+3.eliminar A
+  historial:  B
+  deshacer:   eliminar A, agregar B, agregar A
+  rehacer:    (vacía)
+4.deshacer
+  historial:  A, B
+  deshacer:   agregar B, agregar A
+  rehacer:    eliminar A
+5.deshacer
+  historial:  A
+  deshacer:   agregar A
+  rehacer:    agregar B, eliminar A
+6.rehacer
+  historial:  A, B
+  deshacer:   agregar B, agregar A
+  rehacer:    eliminar A
+7.agregar C
+  historial:  A, B, C
+  deshacer:   agregar C, agregar B, agregar A
+  rehacer:    (vacía)
+8.rehacer
+  historial:  A, B, C
+  deshacer:   agregar C, agregar B, agregar A
+  rehacer:    (vacía)
+
+----------------------------------------------------------------------------------------------------------------------------
