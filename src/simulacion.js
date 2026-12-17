@@ -121,3 +121,50 @@ editor.registro.historiales.forEach((historial, mascota) => {
     console.log(`  ${a.horaInicio}-${a.horaFin} ${a.motivo}${a.urgente ? ' (urgencia)' : ''}`);
   });
 });
+
+
+// Error de la recepcionista: corregirlo con deshacer
+console.log('');
+console.log(' Error de la recepcionista ');
+
+// Tutor registrado de cada mascota (Pelusa es un paciente nuevo, llegó a las 09:15)
+const tutores = { Pelusa: 'Diana Torres' };
+turnos.forEach((t) => {
+  tutores[t.mascota] = t.tutor;
+});
+
+function mostrarHistorial(mascota) {
+  console.log(`  ${mascota}:`);
+  editor.registro.obtenerHistorial(mascota).recorrer((a) => {
+    console.log(`    ${a.horaInicio}-${a.horaFin} ${a.motivo} (tutor: ${a.tutor})`);
+  });
+}
+
+const atencionPelusa = {
+  motivo: 'Control de vacunas',
+  tutor: 'Diana Torres',
+  urgente: false,
+  horaInicio: '09:15',
+  horaFin: '09:30',
+};
+
+console.log('1. La recepcionista registra la atención de Pelusa en Rocky (error):');
+editor.agregar('Rocky', atencionPelusa);
+mostrarHistorial('Rocky');
+
+console.log('2. Se revisa que el tutor de la atención coincida con el de la mascota:');
+const errorDetectado = atencionPelusa.tutor !== tutores.Rocky;
+console.log(
+  `  tutor de la atención: ${atencionPelusa.tutor} | tutor de Rocky: ${tutores.Rocky} -> ` +
+    (errorDetectado ? 'ERROR: no coinciden' : 'correcto')
+);
+
+if (errorDetectado) {
+  console.log('3. Se corrige con deshacer:');
+  editor.deshacer();
+  mostrarHistorial('Rocky');
+}
+
+console.log('4. Se registra la atención correcta en Pelusa:');
+editor.agregar('Pelusa', atencionPelusa);
+mostrarHistorial('Pelusa');

@@ -295,13 +295,8 @@ Paso	        Historial	 Pila de deshacer	                Pila de rehacer
 
 ----------------------------------------------------------------------------------------------------------------------------
 
-Estructuras del motor de Patitas
-
-Estructura	   Principio	             Uso en Patitas	                             Complejidad de las            (Bloque base,                                    Guarda un dato y la referencia siguiente.   operaciones principales
-Nodo	        no tiene principio)      Es la pieza con la que se construyen las    Crear un nodo: O(1)      
-             	                         demás estructuras.
-                                                                               
-    	
+Estructura	Principio	Uso en Patitas	Complejidad de las operaciones principales
+Nodo	Bloque base (no tiene principio)	Es la pieza con la que se construyen las demás estructuras: guarda un dato y la referencia siguiente.	Crear un nodo: O(1).
 ListaEnlazada	Secuencial	Historial clínico de cada mascota: las atenciones en orden cronológico.	agregarAlInicio, agregarAlFinal: O(1). recorrer, aArreglo, buscar: O(n). insertarDespuesDe, eliminar: O(n). estaVacia, obtenerTamanio: O(1).
 RegistroClinico	Secuencial (un Map de listas)	Guarda un historial por mascota, con el nombre como clave.	obtenerHistorial, registrarAtencion: O(1) en promedio, porque Map busca por clave y la atención se agrega al final de la lista.
 Cola	FIFO (primero en entrar, primero en salir)	Turnos de la sala de espera: se atiende en el orden en que llegaron.	encolar, desencolar, verFrente, estaVacia, tamanio: O(1).
