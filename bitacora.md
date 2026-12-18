@@ -349,3 +349,63 @@ Costo de la decisión. Cada elemento ocupa un objeto Nodo extra y no hay acceso 
   rehacer:    (vacía)
 
 ----------------------------------------------------------------------------------------------------------------------------
+
+Reto del catálogo: caso base, reducción y combinación
+
+contarServicios(categoria)
+Caso base:    la categoría no tiene subcategorías. Devuelve categoria.servicios.length.
+Reducción:    llamar a contarServicios(sub) con cada subcategoría, que es una categoría un nivel más abajo.
+Combinación:  servicios propios + la suma de lo que devuelve cada subcategoría.
+
+listarCatalogo(categoria, nivel)
+Caso base:    la categoría no tiene subcategorías. Imprime su nombre y sus servicios con precio, y termina.
+Reducción:    llamar a listarCatalogo(sub, nivel + 1) con cada subcategoría.
+Combinación:  no devuelve nada; el orden de lo que imprime hace la combinación: primero el nombre de la categoría,
+              luego sus servicios (con un nivel más de sangría) y al final las subcategorías.
+
+profundidad(categoria)
+Caso base:    la categoría no tiene subcategorías. Devuelve 1.
+Reducción:    llamar a profundidad(sub) con cada subcategoría.
+Combinación:  1 + el máximo de las profundidades de las subcategorías (el máximo y no la suma,
+              porque los niveles se apilan hacia abajo, no hacia los lados).
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Traza paso a paso (la sangría indica la profundidad de la pila):
+
+contarServicios(Cirugías)
+  subcategorias.length = 2 → no es caso base
+  total = servicios propios = 0
+  │
+  ├─ sub = Esterilización
+  │    contarServicios(Esterilización)
+  │      subcategorias.length = 0 → CASO BASE
+  │      devuelve servicios.length = 2
+  │    total = 0 + 2 = 2
+  │
+  ├─ sub = Limpieza dental
+  │    contarServicios(Limpieza dental)
+  │      subcategorias.length = 0 → CASO BASE
+  │      devuelve servicios.length = 1
+  │    total = 2 + 1 = 3
+  │
+  └─ el for termina → devuelve 3
+
+Estado de la pila de llamadas en cada momento
+
+La parte de arriba de la pila es la llamada que se está ejecutando.
+
+Paso	Pila (de abajo hacia arriba)	Qué pasa
+1	Cirugías	Entra. total = 0.
+2	Cirugías → Esterilización	Primera llamada recursiva. Es el caso base y devuelve 2.
+3	Cirugías	Esterilización sale de la pila. total = 0 + 2 = 2.
+4	Cirugías → Limpieza dental	Segunda llamada recursiva. Es el caso base y devuelve 1.
+5	Cirugías	Limpieza dental sale de la pila. total = 2 + 1 = 3.
+6	(vacía)	Cirugías devuelve 3.
+
+La pila llega como máximo a 2 llamadas a la vez, porque Cirugías solo tiene un nivel de subcategorías debajo. Si las subcategorías tuvieran más niveles, la pila crecería hasta la profundidad del árbol, que es lo que calcula profundidad. Las dos hijas se resuelven una después de la otra y nunca están en la pila al mismo tiempo.
+
+El resultado, 3, coincide con lo que dio la prueba antes: Cirugías: 3.
+
+----------------------------------------------------------------------------------------------------------------------------
+
