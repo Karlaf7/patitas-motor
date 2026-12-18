@@ -122,7 +122,60 @@ class ListaEnlazada {
 
         return null;
     }
+
+        // ---- Versiones recursivas (cada una usa una auxiliar que recibe un nodo) ----
+
+    tamanioRecursivo() {
+        return this._contarDesde(this.cabeza);
+    }
+
+    _contarDesde(nodo) {
+        if (nodo === null) {
+            return 0;                                  
+        }
+        return 1 + this._contarDesde(nodo.siguiente);   
+    }
+
+    costoTotalRecursivo() {
+        return this._sumarCostoDesde(this.cabeza);
+    }
+
+    _sumarCostoDesde(nodo) {
+        if (nodo === null) {
+            return 0;                                  
+        }
+        return nodo.dato.costo + this._sumarCostoDesde(nodo.siguiente);
+    }
+
+    buscarRecursivo(condicion) {
+        return this._buscarDesde(this.cabeza, condicion);
+    }
+
+    _buscarDesde(nodo, condicion) {
+        if (nodo === null) {
+            return null;                                
+        }
+        if (condicion(nodo.dato)) {
+            return nodo.dato;                           
+        }
+        return this._buscarDesde(nodo.siguiente, condicion);
+    }
+
+    imprimirAlReves() {
+        this._imprimirAlRevesDesde(this.cabeza);
+    }
+
+    _imprimirAlRevesDesde(nodo) {
+        if (nodo === null) {
+            return;                                     
+        }
+        this._imprimirAlRevesDesde(nodo.siguiente);    
+        const a = nodo.dato;                           
+        console.log(`${a.fecha} - ${a.motivo} - ${a.veterinario} - $${a.costo.toLocaleString('es-CO')}`);
+    }
 }
+
+
 
 
 module.exports = ListaEnlazada;

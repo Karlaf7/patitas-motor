@@ -421,3 +421,78 @@ Por qué las pruebas no lo detectan. Vacunas y Oftalmología no tienen subcatego
 
 ----------------------------------------------------------------------------------------------------------------------------
 
+imprimirAlReves()
+
+Caso base:    nodo === null. Termina sin imprimir.
+Reducción:    llamar a _imprimirAlRevesDesde(nodo.siguiente).
+Combinación:  imprimir nodo.dato después de que la llamada recursiva regresa.
+
+Por qué la pila de llamadas hace el trabajo
+La lista solo se recorre hacia adelante: cada nodo conoce al siguiente, no al anterior.
+Cada llamada recursiva queda pausada en la pila de llamadas, con su nodo guardado, hasta que
+termina la siguiente. Los nodos entran en el orden de la lista (A, B, C) y salen al revés
+(C, B, A), porque la pila es LIFO. Al regresar, cada llamada ejecuta el console.log, y por eso
+imprime de la más reciente a la más antigua sin arreglos ni pilas propias.
+
+Traza con A (02/02) → B (15/03) → C (20/05)
+
+Paso   Pila (de abajo hacia arriba)   Qué pasa
+1      A                              Llama a B. No imprime.
+2      A → B                          Llama a C. No imprime.
+3      A → B → C                      Llama a null. No imprime.
+4      A → B → C → null               Caso base. Regresa.
+5      A → B → C                      Imprime 20/05.
+6      A → B                          Imprime 15/03.
+7      A                              Imprime 02/02.
+
+Si el console.log estuviera antes de la llamada recursiva, imprimiría en el orden normal (A, B, C).
+
+Complejidad: tiempo O(n) y espacio O(n), por la pila de llamadas.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Experimento: tamanioRecursivo() con 100.000 atenciones
+
+Qué se hizo (pruebas/desbordamiento.js): se generó una ListaEnlazada con 100.000 atenciones y se llamó a tamanioRecursivo(). Después se contó con obtenerTamanio() y con recorrer() sobre la misma lista, y se buscó con búsqueda binaria hasta cuántos nodos aguanta la recursión.
+
+| Prueba | Resultado |
+|---|---|
+| tamanioRecursivo() con 100.000 atenciones | Falla: RangeError: Maximum call stack size exceeded |
+| obtenerTamanio() con la misma lista | 100000 |
+| contar con recorrer() con la misma lista | 100000 |
+| Límite de tamanioRecursivo() | Funciona con unos 9.500 a 10.300 nodos; con uno más falla (el valor exacto cambia un poco entre ejecuciones) |
+
+Qué pasó: _contarDesde(nodo) devuelve 1 + _contarDesde(nodo.siguiente), así que no puede terminar ninguna llamada hasta llegar al final. Con n nodos hay n + 1 llamadas esperando a la vez (una por nodo y la del caso base con null), y cada una ocupa un marco en la pila de llamadas. Con 100.000 nodos se necesitarían unas 100.000 llamadas apiladas y la pila se acabó antes de llegar al caso base. No se devolvió ningún resultado parcial.
+
+Relación con la memoria O(n):
+- La pila de llamadas crece una posición por cada nodo: la memoria extra que usa tamanioRecursivo() es O(n), proporcional al tamaño de la lista.
+- Esa pila tiene un tamaño fijo. En Node.js es de unos 984 KB por defecto, y con unos 10.000 marcos alcanzados se llena, o sea que cada marco ocupa cerca de 100 bytes. Para 100.000 nodos haría falta cerca de 10 veces más (unos 10 MB).
+- Las versiones iterativas (obtenerTamanio() y recorrer()) solo usan una variable y un puntero, es decir memoria O(1), y por eso no tienen ese límite. Con la misma lista funcionaron sin problema.
+- El tiempo es O(n) en ambas versiones. La diferencia no está en cuánto tardan, sino en cuánta memoria de pila necesitan.
+
+--------------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Comparación iterativa y recursiva: tiempo y memoria de cada operación
+
+n = nodos de la lista. c = categorías del catálogo. s = servicios del catálogo. h = profundidad del catálogo (niveles). Memoria = espacio extra que usa la operación, sin contar los datos que ya existen.
+
+| Operación | Iterativa: tiempo | Iterativa: memoria | Recursiva: tiempo | Recursiva: memoria |
+|---|---|---|---|---|
+| Tamaño de la lista | O(n) con recorrer. O(1) con obtenerTamanio, que lee el campo tamanio. | O(1) | O(n) con tamanioRecursivo | O(n): una llamada apilada por nodo |
+| Costo total | O(n) con recorrer | O(1): un acumulador | O(n) con costoTotalRecursivo | O(n) |
+| Buscar con condición | O(n) en el peor caso; O(1) si está primero (buscar) | O(1) | O(n) en el peor caso; O(1) si está primero (buscarRecursivo) | O(n) en el peor caso: la pila llega hasta la posición donde lo encuentra |
+| Imprimir al revés | O(n) con un arreglo o una pila explícita. O(n²) sin ninguna estructura extra, repitiendo el recorrido hasta cada posición. (No implementadas.) | O(n) con arreglo o pila. O(1) sin estructura extra. | O(n) con imprimirAlReves | O(n): la pila de llamadas guarda el orden |
+| contarServicios(categoria) | O(c) con una pila explícita de categorías pendientes (no implementada) | O(c) en el peor caso: la pila guarda los hermanos pendientes | O(c) | O(h): una llamada por nivel |
+| listarCatalogo(categoria, nivel) | O(c + s) con una pila explícita que guarda también el nivel (no implementada) | O(c) en el peor caso | O(c + s): visita cada categoría y cada servicio | O(h) |
+| profundidad(categoria) | O(c) con una pila explícita que guarda el nivel de cada categoría (no implementada) | O(c) en el peor caso | O(c) | O(h) |
+
+Qué muestra la tabla:
+- En el tiempo no hay diferencia: recursiva e iterativa recorren lo mismo, así que tienen el mismo orden.
+- La diferencia está en la memoria. En una lista, la recursión apila una llamada por nodo (O(n)), mientras que el recorrido iterativo usa O(1). Por eso con 100.000 nodos tamanioRecursivo falló y los iterativos no.
+- En el catálogo ocurre lo contrario: la recursión usa solo O(h) de memoria, y h es el número de niveles (4 o 5 en este catálogo), no el número de servicios. Aquí la recursión es segura y es la forma más natural, porque el árbol ya tiene forma recursiva. Para hacerlo iterativo habría que escribir una pila explícita, con más código y sin ahorrar tiempo.
+- Imprimir al revés es el caso donde la recursión se justifica: la lista no puede retroceder, y sin recursión hace falta un arreglo, una pila o repetir recorridos (O(n²)). La pila de llamadas lo resuelve sin código extra, pagando O(n) de memoria.
+
+----------------------------------------------------------------------------------------------------------------------------
+
