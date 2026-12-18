@@ -84,3 +84,34 @@ pruebas/
   rendimiento.js
 bitacora.md
 ```
+
+----------------------------------------------------------------------------------------------------------------------------
+
+## Tabla resumen: estructuras, operaciones y complejidad
+
+n = nodos de la lista. c = categorías del catálogo. s = servicios del catálogo. h = profundidad del catálogo (niveles). La memoria es el espacio extra que usa la operación, sin contar los datos que ya existen.
+
+| Estructura | Operación | Tiempo | Memoria extra | Nota |
+|---|---|---|---|---|
+| `Nodo` | crear un nodo | O(1) | O(1) | Guarda `dato` y `siguiente`. |
+| `ListaEnlazada` | `agregarAlInicio` | O(1) | O(1) | Solo cambia `nuevo.siguiente` y `cabeza`. |
+| | `agregarAlFinal` | O(1) | O(1) | `cola` apunta al último nodo, no hay que recorrer. |
+| | `recorrer`, `aArreglo` | O(n) | O(1) / O(n) | `aArreglo` crea un arreglo con los n datos. |
+| | `buscar` | O(n) | O(1) | Peor caso: está al final o no existe. |
+| | `insertarDespuesDe` | O(n) | O(1) | Buscar es O(n); insertar es O(1). |
+| | `eliminar` | O(n) | O(1) | Buscar y guardar el anterior es O(n); quitar es O(1). |
+| | `estaVacia`, `obtenerTamanio` | O(1) | O(1) | Leen el campo `tamanio`. |
+| | `tamanioRecursivo`, `costoTotalRecursivo`, `imprimirAlReves` | O(n) | O(n) | Una llamada apilada por nodo; con 100.000 nodos falla. |
+| | `buscarRecursivo` | O(n) | O(n) | La pila llega hasta donde lo encuentra. |
+| `RegistroClinico` | `obtenerHistorial`, `registrarAtencion` | O(1) promedio | O(1) | `Map` busca por clave; la atención se agrega al final de la lista. |
+| `Cola` | `encolar`, `desencolar`, `verFrente`, `estaVacia`, `tamanio` | O(1) | O(1) | Con `frente` y `final`. Con un arreglo, `shift` sería O(n). |
+| `Recepcion` (dos `Cola`) | `registrarLlegada`, `llamarSiguiente`, `salaVacia` | O(1) | O(1) | Urgencias primero; FIFO dentro de cada cola. |
+| `Pila` | `apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio` | O(1) | O(1) | Hecha con nodos: O(1) real, no amortizado. |
+| `Editor` (dos `Pila`) | `agregar` | O(1) | O(1) | Agrega al final y apila la acción. |
+| | `eliminar` | O(n) | O(1) | Busca en la lista del historial. |
+| | `deshacer` | O(n) | O(1) | Deshacer un agregar elimina de la lista (O(n)); deshacer un eliminar reinserta (O(1) si iba al inicio, O(n) en otro caso). |
+| | `rehacer` | O(1) al agregar, O(n) al eliminar | O(1) | Igual que `agregar` y `eliminar`. |
+| Catálogo (árbol de categorías) | `contarServicios`, `profundidad` | O(c) | O(h) | Una llamada por categoría; la pila llega hasta h. |
+| | `listarCatalogo`, `sumarPrecios`, `precioPaquete` | O(c + s) | O(h) | Visita cada categoría y cada servicio. |
+| | `buscarServicio`, `rutaDeServicio` | O(c + s) peor caso | O(h) | Se detienen al encontrar el servicio. |
+| | `serviciosEnRango` | O(c + s) | O(h) + resultado | Además crea el arreglo con los servicios encontrados. |
