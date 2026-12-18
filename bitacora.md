@@ -409,3 +409,15 @@ El resultado, 3, coincide con lo que dio la prueba antes: Cirugías: 3.
 
 ----------------------------------------------------------------------------------------------------------------------------
 
+Error común: aplicar el descuento en cada llamada recursiva
+
+Qué pasa. Si el 10 % se aplica en cada llamada recursiva, el descuento se repite por cada nivel de anidación en vez de aplicarse una sola vez sobre el total.
+
+Ejemplo. El Examen de fondo de ojo ($140.000) está dentro de 4 categorías anidadas. Aplicando 0,9 en cada nivel: 126.000 → 113.400 → 102.060 → 91.854. Lo correcto es 140.000 × 0,9 = 126.000.
+
+Por qué es incorrecto. El descuento se compone (0,9⁴ = 0,6561): el cliente recibiría cerca de 34,4 % de descuento en lugar del 10 % pedido.
+
+Por qué las pruebas no lo detectan. Vacunas y Oftalmología no tienen subcategorías, así que no hay recursión que acumule el descuento.
+
+----------------------------------------------------------------------------------------------------------------------------
+
