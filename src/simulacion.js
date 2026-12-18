@@ -1,6 +1,6 @@
-const Recepcion = require('./Recepcion');
-const Editor = require('./Editor');
-const ListaEnlazada = require('./ListaEnlazada');
+const Recepcion = require('./dominio/Recepcion');
+const Editor = require('./dominio/Editor');
+const ListaEnlazada = require('./estructuras/ListaEnlazada');
 
 
 function aMinutos(hora) {

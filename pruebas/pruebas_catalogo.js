@@ -1,7 +1,7 @@
 const {
   catalogo, contarServicios, listarCatalogo, profundidad,
   buscarServicio, rutaDeServicio, sumarPrecios, precioPaquete, serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 let fallos = 0;
 function verificar(descripcion, obtenido, esperado) {

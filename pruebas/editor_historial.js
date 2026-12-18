@@ -1,4 +1,4 @@
-const Editor = require('../src/Editor');
+const Editor = require('../src/dominio/Editor');
 
 function revisar(nombre, obtenido, esperado) {
   if (obtenido === esperado) {
